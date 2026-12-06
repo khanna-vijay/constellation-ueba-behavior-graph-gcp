@@ -1,0 +1,6 @@
+-- Lateral movement (S3): shortest path from a compromised host to a target store,
+-- traversing CONNECTS_TO, RUNS_AS and SA_ACCESSED edges.
+-- Offline equivalent: constellation.graph.BehaviorGraph.shortest_path
+GRAPH BehaviorGraph
+MATCH ANY SHORTEST p = (h:Hosts {host_id: @host})-[e]->{1,6}(d:DataStores {ds_id: @target})
+RETURN TO_JSON(p) AS path;

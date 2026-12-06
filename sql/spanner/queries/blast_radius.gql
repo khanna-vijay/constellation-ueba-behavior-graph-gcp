@@ -1,0 +1,8 @@
+-- Blast radius from ANY entity (user, service account or host): crown jewels within 3 hops.
+-- ANY SHORTEST keeps one shortest path per (entity, store) pair, so each store appears once.
+-- Offline equivalent: constellation.graph.BehaviorGraph.blast_radius
+GRAPH BehaviorGraph
+MATCH ANY SHORTEST p = (n:Entity {entity_id: @entity_id})-[e]->{1,3}(d:DataStores)
+WHERE d.crown_jewel = TRUE
+RETURN DISTINCT d.ds_id, d.sensitivity, PATH_LENGTH(p) AS hops
+ORDER BY hops LIMIT 25;

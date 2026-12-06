@@ -1,0 +1,11 @@
+# Model IDs with fallbacks (§11.4). Only read when CONSTELLATION_LLM=gemini.
+narrative:
+  primary: gemini-3.8-flash-cyber     # allowlist-only
+  fallback: gemini-3.8-flash
+multi_hop:
+  primary: gemini-3.1-pro-preview
+location: global
+translation:
+  model: general/translation-llm
+  location: us-central1
+  glossary_id: security-terms

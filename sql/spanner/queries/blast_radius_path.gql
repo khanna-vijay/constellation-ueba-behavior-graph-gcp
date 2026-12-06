@@ -1,0 +1,4 @@
+-- Drill-down: the path itself, serialized for the console's graph explorer.
+GRAPH BehaviorGraph
+MATCH ANY SHORTEST p = (n:Entity {entity_id: @entity_id})-[e]->{1,3}(d:DataStores {ds_id: @ds_id})
+RETURN TO_JSON(p) AS path;

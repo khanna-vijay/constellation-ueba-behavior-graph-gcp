@@ -1,0 +1,37 @@
+# Risk weights (§10.4). Tune on seed 42, freeze, then evaluate on seed 7.
+version: "2026-12-05.1"
+case_threshold: 90
+window_hours: 24
+half_life_hours: 12
+novelty_window_days: 7
+novelty_repeat_factor: 0.5
+blast_radius_cache_minutes: 15
+
+signals:
+  impossible_travel:      {base: 40, dampened: 10, max_kmh: 900, min_km: 500}
+  new_asn:                {base: 15}
+  new_country:            {base: 25}
+  peer_deviation:         {base: 30, z: 3.0}
+  first_interactive_sa_logon: {base: 45}
+  crown_jewel_path:       {base: 30, max_hops: 3}
+  dlp_match:              {base: 25, min_severity: 3}
+  timesfm_anomaly:        {base_min: 20, base_max: 35, prob_threshold: 0.95}
+  upload_trend_21d:       {base: 35, min_days: 5, reference_bytes: 7000000, floor_bytes: 500000}
+
+# Minimum absolute increase over the cluster mean before a z-score counts.
+peer_min_delta:
+  events: 10
+  share_accesses: 5
+  bytes_out: 20000000
+  distinct_hosts: 4
+
+# Baseline maturity: novelty rules stay silent until an entity has this much history.
+min_logins_for_novelty: 5
+
+multipliers:
+  asset_tier: {1: 1.6, 2: 1.3, 3: 1.1, 4: 1.0}
+  user_default: 1.0
+  user_privileged: 1.2
+  service_account: 1.2
+  hr_resignation: 1.5
+  centrality_top1pct: 1.2
